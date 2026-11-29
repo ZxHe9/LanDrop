@@ -1,0 +1,41 @@
+name: Build legacy Windows app (v1)
+
+# v1.0.0 是 Windows 专用版（C# / .NET Framework），已归档到 legacy/windows-csharp/。
+# 只有手动触发时才构建，避免和主分支的 Go 构建互相干扰。
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build legacy LanDrop v1
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: legacy/windows-csharp
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check .NET Framework compiler
+        shell: powershell
+        run: |
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          if (-not (Test-Path $csc)) { throw "csc.exe not found: $csc" }
+          Write-Host "Using $csc"
+
+      - name: Build and package
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LanDrop-v1-Windows
+          path: legacy/windows-csharp/release/LanDrop-1.0-Windows.zip
+          if-no-files-found: error
+          retention-days: 30

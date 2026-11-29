@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>下载 LanDrop 客户端</title>
+<style>
+  :root{--bg:#080b12;--panel:#121829;--line:rgba(255,255,255,.09);--text:#e9eefb;--muted:#8ea1bf;--accent:#6d8cff;--accent2:#2fd4f0}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);display:grid;place-items:center;padding:28px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background-image:radial-gradient(600px 600px at 10% 0%,rgba(59,91,255,.22),transparent 70%),radial-gradient(680px 680px at 95% 100%,rgba(18,200,232,.18),transparent 70%)}
+  .card{width:100%;max-width:560px;background:rgba(18,24,41,.78);border:1px solid var(--line);border-radius:22px;
+    padding:34px;backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .logo{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
+    background:linear-gradient(140deg,#6d8cff,#2fd4f0);box-shadow:0 12px 30px rgba(80,120,255,.35);margin-bottom:18px}
+  h1{margin:0 0 6px;font-size:23px;letter-spacing:.2px}
+  p.sub{margin:0 0 24px;color:var(--muted);font-size:13.5px}
+  .file{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:15px;
+    background:rgba(127,150,200,.06);margin-bottom:14px}
+  .fico{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,#3a7bfd,#1f4fd8);display:grid;place-items:center;flex:0 0 auto}
+  .fname{font-weight:600;font-size:14.5px}
+  .fmeta{font-size:11.5px;color:var(--muted);margin-top:2px}
+  a.btn{margin-left:auto;text-decoration:none;background:linear-gradient(135deg,#5f7dff,#22c9e6);color:#fff;
+    padding:10px 18px;border-radius:11px;font-size:13.5px;font-weight:600;box-shadow:0 8px 22px rgba(80,120,255,.32);white-space:nowrap}
+  a.btn:hover{filter:brightness(1.08)}
+  ol{margin:18px 0 0;padding-left:20px;color:var(--muted);font-size:13px;line-height:2}
+  ol b{color:var(--text);font-weight:600}
+  .note{margin-top:20px;padding:13px 15px;border-radius:12px;border:1px solid rgba(245,185,66,.3);
+    background:rgba(245,185,66,.08);color:#f0cf8e;font-size:12.5px;line-height:1.75}
+  code{background:rgba(127,150,200,.16);padding:1px 6px;border-radius:5px;font-size:12px}
+  .back{display:inline-block;margin-top:18px;color:var(--accent);text-decoration:none;font-size:13px}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.2 20 4.6l-4 15.4-3.9-5.7z" fill="white" fill-opacity=".95"/></svg>
+    </div>
+    <h1>Windows 客户端</h1>
+    <p class="sub">下载后在 Windows 11 上双击运行，会自动打开同一个界面。</p>
+
+    <div class="file">
+      <div class="fico">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M3 5.6l7.4-1v7.1H3zM11.6 4.4L21 3v8.7h-9.4zM3 12.9h7.4v7.1L3 18.9zM11.6 12.9H21V21l-9.4-1.3z"/></svg>
+      </div>
+      <div>
+        <div class="fname">LanDrop.exe</div>
+        <div class="fmeta">Windows 10/11 · 64 位 · 约 7.5 MB · 免安装</div>
+      </div>
+      <a class="btn" href="/download/windows">下载</a>
+    </div>
+
+    <ol>
+      <li>下载后放到任意文件夹（例如桌面），<b>双击运行</b></li>
+      <li>首次运行时若弹出防火墙提示，勾选「<b>专用网络</b>」并允许访问</li>
+      <li>浏览器会自动打开 <code>http://127.0.0.1:8787</code>，即可看到局域网内的其他设备</li>
+    </ol>
+
+    <div class="note">
+      程序没有购买代码签名证书，SmartScreen 可能提示「Windows 已保护你的电脑」——
+      点「更多信息」→「仍要运行」即可。这是自制工具的正常现象。
+    </div>
+
+    <a class="back" href="/">← 返回文件互传界面</a>
+  </div>
+</body>
+</html>

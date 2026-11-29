@@ -1,24 +1,24 @@
-# 编译产物
+# 构建产物
 /dist/
-/release/
-/bin/
-/obj/
+/client/LanDrop.exe
 *.exe
-*.pdb
-*.dll
-*.zip
+*.test
+*.out
 
 # 运行时数据
 /config.json
-/endpoint.txt
 *.log
-*.part
-*.tmp
+*.ldpart
 
-# IDE / 系统
-.vs/
+# 旧版 C# 工程的构建产物
+legacy/windows-csharp/bin/
+legacy/windows-csharp/obj/
+legacy/windows-csharp/release/
+
+# 编辑器 / 系统
 .vscode/
+.idea/
+.vs/
 *.user
-*.suo
 Thumbs.db
 .DS_Store

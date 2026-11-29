@@ -1,10 +1,9 @@
-name: Build Windows executable
+name: Build & Release
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -13,29 +12,77 @@ permissions:
 
 jobs:
   build:
-    name: Build LanDrop
-    runs-on: windows-latest
-
+    name: Build binaries
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check .NET Framework compiler
-        shell: powershell
-        run: |
-          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-          if (-not (Test-Path $csc)) { throw "csc.exe not found: $csc" }
-          Write-Host "Using $csc"
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
 
-      - name: Build and package
-        shell: powershell
-        run: |
-          powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
+      - name: Vet
+        run: go vet ./...
 
-      - name: Upload build artifact
+      - name: Build Windows + Linux
+        run: make
+
+      - name: Package
+        run: |
+          cd dist
+          mv landrop landrop-linux-amd64
+          sha256sum LanDrop.exe landrop-linux-amd64 > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: LanDrop-windows
-          path: release/LanDrop-1.0-Windows.zip
+          name: LanDrop-binaries
+          path: |
+            dist/LanDrop.exe
+            dist/landrop-linux-amd64
+            dist/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
+
+  release:
+    name: Publish release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build Windows + Linux
+        run: make
+
+      - name: Package
+        run: |
+          cd dist
+          mv landrop landrop-linux-amd64
+          sha256sum LanDrop.exe landrop-linux-amd64 > SHA256SUMS.txt
+
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" \
+              dist/LanDrop.exe dist/landrop-linux-amd64 dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              dist/LanDrop.exe dist/landrop-linux-amd64 dist/SHA256SUMS.txt \
+              --title "LanDrop $GITHUB_REF_NAME" --generate-notes
+          fi

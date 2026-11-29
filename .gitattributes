@@ -1,17 +1,21 @@
-* text=auto
+* text=auto eol=lf
 
-*.cs text eol=crlf
-*.ps1 text eol=crlf
-*.bat text eol=crlf
-*.manifest text eol=crlf
-*.txt text eol=crlf
-*.md text eol=lf
+*.go  text eol=lf
+*.md  text eol=lf
 *.html text eol=lf
 *.css text eol=lf
-*.js text eol=lf
+*.js  text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
 
+# 旧版 Windows 工程保持 CRLF
+legacy/windows-csharp/**/*.cs text eol=crlf
+legacy/windows-csharp/**/*.ps1 text eol=crlf
+legacy/windows-csharp/**/*.bat text eol=crlf
+legacy/windows-csharp/**/*.manifest text eol=crlf
+legacy/windows-csharp/**/*.txt text eol=crlf
+
 *.png binary
 *.ico binary
+*.exe binary
 *.zip binary
